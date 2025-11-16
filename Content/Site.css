@@ -1,0 +1,164 @@
+﻿Body {
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 10pt;
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+}
+
+@keyframes gradient {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+Button {
+    background-color: #000000;
+    color: #66FF00;
+}
+
+.OneSong {
+    cursor: pointer;
+    border-radius: 8px;
+    margin: 5px 0 5px 0;
+    border: 1px solid;
+    box-shadow: 3px 3px #cccccc;
+}
+
+.Control {
+    display: inline-block;
+    background-color: #cfcfcf;
+    border: solid 1pt black;
+    border-radius: 5px;
+    padding: 3px;
+    margin: 1px 5px 1px 5px;
+}
+
+.HalfScreen {
+    display: inline-block;
+    width: 45%;
+    padding: 7px;
+}
+
+.AlignTop {
+    vertical-align: top;
+}
+
+#playlist {
+    height: 80px;
+    overflow-y: auto;
+    background-color: #909090;
+    margin-bottom: 8px;
+}
+
+#playlist DIV {
+    margin: 4px;
+    background-color: black;
+    color: #66FF00;
+    padding: 4px;
+    border-radius: 5px;
+}
+
+#filteredSongsCount {
+    display: inline-block;
+}
+
+.NowPlaying {
+    text-shadow: 1px 1px 8px #FFFFFF;
+    font-weight: bold;
+}
+
+#playerContainer {
+    background-color: #909090;
+    border: 1pt black solid;
+    border-radius: 10px;
+}
+
+.playerControl {
+    padding: 8px;
+    margin-left: 5px;
+}
+
+#pacmanwtf {
+    cursor: pointer;
+    font-size: 10pt;
+    color: #6060FF;
+}
+
+.playlistRow DIV {
+    display: inline-block;
+    cursor: pointer;
+    margin: 5px;
+    padding: 2px;
+    border: 1pt solid #333333;
+    border-radius: 8px;
+    box-shadow: 2px 1px 1px black;
+    background-color: #ffffff;
+    opacity: .7;
+}
+
+.deletePlaylist {
+    color: #6060FF;
+}
+
+#playlistListing {
+    margin-top: 5px;
+    margin-bottom: 5px;
+    max-height: 30vw;
+    overflow-y: auto;
+}
+
+#nukeListContainer {
+    margin-top: 5px;
+    margin-bottom: 5px;
+    max-height: 15vw;
+    overflow-y: auto;
+}
+
+.NukeListRow {
+    height: 18px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.NukeListRow DIV {
+    display: inline-block;
+    padding: 3px;
+}
+
+.PlayListEditorRow {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.spotifyWindow {
+    display: none;
+    opacity: .8;
+    border-radius: 5px;
+    background-color:#ffffff;
+}
+
+#spotifyArtist {
+    margin-left: 5px;
+    display: inline;
+}
+
+#spotifyImage {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.PlaylistItem IMG{
+    margin-left: 10px;
+}

@@ -1,0 +1,140 @@
+﻿@using MediaLibrary.Utilities;
+
+@model Request 
+ 
+<div class="row">
+    <div class="col-lg-12">
+        <h1>Media Manager Song Server</h1>
+        <h2>Project Wurlitzer</h2>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-6">
+        <h2>Player</h2>
+        <div id="playerContainer">
+            <div class="playerControl">
+                <input name="sortMode" checked="checked" type="radio" id="shuffle">Shuffle
+
+                <input name="sortMode" type="radio" id="sortChrono">Newest Adds
+            </div>
+            <div class="playerControl">
+                <audio id="visiblePlayer" controls autoplay crossOrigin="anonymous"></audio>
+            </div>
+            <div class="playerControl">
+                <button id="back"><< Back</button>
+                <button id="next">Next >></button>
+            </div>
+            <div id="playlist"></div>
+        </div>
+        <div id="tunerSection">
+            <div class="row">
+                <div class="col-lg-6">
+                    <button id="addNukeList">Add to Nuke List</button>
+                </div>
+                <div class="col-lg-6">
+                    <select id="playerQuickAddToPlaylist"></select>
+                    <button id="addPlaylist">Add to Playlist</button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div id="nukeListContainer">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="spotifyData" class="spotifyWindow">
+            <div class="row">
+                <div class="col-lg-6 col-md-6">
+                    <h4>Song info powered by</h4>
+                </div>
+                <div class="col-lg-6 col-md-6">
+                    <img class="img-responsive" src="~/Content/Spotify_Logo_CMYK_Green.png" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12 col-md-12">
+                    <p id="spotifyArtist"></p>
+                    <a id="spotifyArtistPageLink" target="_blank">Visit the artist's Spotify page</a>
+                    <br />
+                    <img class="img-responsive" id="spotifyImage" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <h2>Your Playlists</h2>
+        <div>
+            <div class='playlistRow'><div class='playlistPlayButton' id='clearPlaylist'>All Songs</div></div>
+            <div id="playlistsListing">
+            </div>
+            <button id="showAllSongs">
+                Show All Songs
+            </button>
+            <button id="createPlaylist">
+                Create Playlist
+            </button>
+            <button id="playSelected">
+                Play Selected
+            </button>
+            <div>
+                <div id="editPlaylistContainer" style="display:none">
+                    <h2>Create/Edit Playlists</h2>
+                    <div>
+                        <input type="text" placeholder="Playlist name" maxlength="20" id="playlistName">
+                        <button id="savePlaylist">Save</button>
+                        <button id="cancelSavePlaylist">Cancel</button>
+                    </div>
+                </div>
+                <div id="allSongsContainer" style="display:none">
+                    <div>
+                        <div>
+                            <input type="text" placeholder="Filter" id="playlistSongFilter">
+                            <div id="filteredSongsCount"></div>
+                        </div>
+                        <div id="checkersDiv" class="filtersControls">
+                            <div>
+                                <label for="filterName">Name</label>
+                                <input type="checkbox" id="filterName" checked />
+                            </div>
+                            <div>
+                                <label for="filterAll">Artist</label>
+                                <input type="checkbox" id="filterArtist" checked />
+                            </div>
+                            <div>
+                                <label for="filterAll">Album</label>
+                                <input type="checkbox" id="filterAlbum" checked />
+                            </div>
+                        </div>
+                        <div class="filtersControls">
+                            <div>
+                                <input type="radio" id="searchTypeContains" name="searchType" value="contains" checked />
+                                <label for="searchTypeContains">Contains</label>
+                            </div>
+                            <div>
+                                <input type="radio" id="searchTypeStartsWith" name="searchType" value="startswith" />
+                                <label for="searchTypeStartsWith">Starts With</label>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="selectAll">Select All</label>
+                            <input type="checkbox" id="selectAll" />
+                        </div>
+                    </div>
+                    <div id="playlistListing">
+                        <script>
+                            @Html.Raw(@HTMLHelper.GenerateInPagePlaylist())
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    @if (Model != null)
+    {
+        @Html.Raw("var requestedSong = '" + @Model.value + "';");
+    }
+</script>

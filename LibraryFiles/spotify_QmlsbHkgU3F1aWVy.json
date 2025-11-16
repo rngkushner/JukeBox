@@ -1,0 +1,43 @@
+{
+  "artists" : {
+    "href" : "https://api.spotify.com/v1/search?query=Billy+Squier&type=artist&offset=0&limit=20",
+    "items" : [ {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/3Fz2GbraVXhcpXnoi2Oe1r"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 531651
+      },
+      "genres" : [ "album rock", "classic rock", "country rock", "glam metal", "hard rock", "heartland rock", "mellow gold", "rock", "soft rock" ],
+      "href" : "https://api.spotify.com/v1/artists/3Fz2GbraVXhcpXnoi2Oe1r",
+      "id" : "3Fz2GbraVXhcpXnoi2Oe1r",
+      "images" : [ {
+        "height" : 1115,
+        "url" : "https://i.scdn.co/image/a58dae694e2419439ba72ba5ab95316d53331b19",
+        "width" : 1000
+      }, {
+        "height" : 713,
+        "url" : "https://i.scdn.co/image/b41cea376e7970dc32802f0d0a84c22cfedf3e47",
+        "width" : 640
+      }, {
+        "height" : 223,
+        "url" : "https://i.scdn.co/image/afe2b8cbddc41953fd7414754f51bd9b91916346",
+        "width" : 200
+      }, {
+        "height" : 71,
+        "url" : "https://i.scdn.co/image/c65ef45d2396f3e4706c3e2298ddaeff09c16f10",
+        "width" : 64
+      } ],
+      "name" : "Billy Squier",
+      "popularity" : 63,
+      "type" : "artist",
+      "uri" : "spotify:artist:3Fz2GbraVXhcpXnoi2Oe1r"
+    } ],
+    "limit" : 20,
+    "next" : null,
+    "offset" : 0,
+    "previous" : null,
+    "total" : 1
+  }
+}

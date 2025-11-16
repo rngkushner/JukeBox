@@ -1,0 +1,87 @@
+{
+  "artists" : {
+    "href" : "https://api.spotify.com/v1/search?query=Sammy+Hagar&type=artist&offset=0&limit=20",
+    "items" : [ {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/1hXjTjJzZTXDZ75AclOo6N"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 625915
+      },
+      "genres" : [ "album rock", "classic rock", "glam metal", "hard rock", "heartland rock", "mellow gold", "metal", "rock", "soft rock" ],
+      "href" : "https://api.spotify.com/v1/artists/1hXjTjJzZTXDZ75AclOo6N",
+      "id" : "1hXjTjJzZTXDZ75AclOo6N",
+      "images" : [ {
+        "height" : 1000,
+        "url" : "https://i.scdn.co/image/b8c3b723ff61daca8bd8ab7819a3b10d4f531e17",
+        "width" : 1000
+      }, {
+        "height" : 640,
+        "url" : "https://i.scdn.co/image/e65bf9bb93871dcc17f55b149b668e6ed821d35c",
+        "width" : 640
+      }, {
+        "height" : 200,
+        "url" : "https://i.scdn.co/image/43da0c138cedf30125eb279328440394a63dc466",
+        "width" : 200
+      }, {
+        "height" : 64,
+        "url" : "https://i.scdn.co/image/5d89190f2cb48ed67628a7610db9df4fbe22c0d4",
+        "width" : 64
+      } ],
+      "name" : "Sammy Hagar",
+      "popularity" : 59,
+      "type" : "artist",
+      "uri" : "spotify:artist:1hXjTjJzZTXDZ75AclOo6N"
+    }, {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/4dgkjgHRmvgMOe0JkCYMwa"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 63
+      },
+      "genres" : [ ],
+      "href" : "https://api.spotify.com/v1/artists/4dgkjgHRmvgMOe0JkCYMwa",
+      "id" : "4dgkjgHRmvgMOe0JkCYMwa",
+      "images" : [ ],
+      "name" : "Sammy Hagar And Paul Shaffer",
+      "popularity" : 0,
+      "type" : "artist",
+      "uri" : "spotify:artist:4dgkjgHRmvgMOe0JkCYMwa"
+    }, {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/0VN5NQZrkeebe9Cjbpo6fY"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 580
+      },
+      "genres" : [ ],
+      "href" : "https://api.spotify.com/v1/artists/0VN5NQZrkeebe9Cjbpo6fY",
+      "id" : "0VN5NQZrkeebe9Cjbpo6fY",
+      "images" : [ {
+        "height" : 640,
+        "url" : "https://i.scdn.co/image/ab67616d0000b2736503fc9ea062b12fa0566f42",
+        "width" : 640
+      }, {
+        "height" : 300,
+        "url" : "https://i.scdn.co/image/ab67616d00001e026503fc9ea062b12fa0566f42",
+        "width" : 300
+      }, {
+        "height" : 64,
+        "url" : "https://i.scdn.co/image/ab67616d000048516503fc9ea062b12fa0566f42",
+        "width" : 64
+      } ],
+      "name" : "Sammy Hagar, Vic Johnson",
+      "popularity" : 0,
+      "type" : "artist",
+      "uri" : "spotify:artist:0VN5NQZrkeebe9Cjbpo6fY"
+    } ],
+    "limit" : 20,
+    "next" : null,
+    "offset" : 0,
+    "previous" : null,
+    "total" : 3
+  }
+}

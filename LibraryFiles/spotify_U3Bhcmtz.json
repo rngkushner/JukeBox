@@ -1,0 +1,551 @@
+{
+  "artists" : {
+    "href" : "https://api.spotify.com/v1/search?query=Sparks&type=artist&offset=0&limit=20",
+    "items" : [ {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/7pwjGKaqnfkvS7eQbHaqyH"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 135293
+      },
+      "genres" : [ "art pop", "art rock", "glam rock", "new romantic", "new wave", "new wave pop", "post-punk", "synthpop", "zolo" ],
+      "href" : "https://api.spotify.com/v1/artists/7pwjGKaqnfkvS7eQbHaqyH",
+      "id" : "7pwjGKaqnfkvS7eQbHaqyH",
+      "images" : [ {
+        "height" : 640,
+        "url" : "https://i.scdn.co/image/ab6761610000e5eb2ff19a172ce65cd60b400c01",
+        "width" : 640
+      }, {
+        "height" : 320,
+        "url" : "https://i.scdn.co/image/ab676161000051742ff19a172ce65cd60b400c01",
+        "width" : 320
+      }, {
+        "height" : 160,
+        "url" : "https://i.scdn.co/image/ab6761610000f1782ff19a172ce65cd60b400c01",
+        "width" : 160
+      } ],
+      "name" : "Sparks",
+      "popularity" : 59,
+      "type" : "artist",
+      "uri" : "spotify:artist:7pwjGKaqnfkvS7eQbHaqyH"
+    }, {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/2AQjGvtT0pFYfxR3neFcvz"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 1811703
+      },
+      "genres" : [ "dance pop", "pop", "pop rap", "pop rock", "post-teen pop", "r&b", "urban contemporary" ],
+      "href" : "https://api.spotify.com/v1/artists/2AQjGvtT0pFYfxR3neFcvz",
+      "id" : "2AQjGvtT0pFYfxR3neFcvz",
+      "images" : [ {
+        "height" : 640,
+        "url" : "https://i.scdn.co/image/ab6761610000e5eb412e50f52f1fe4d2ae04cd11",
+        "width" : 640
+      }, {
+        "height" : 320,
+        "url" : "https://i.scdn.co/image/ab67616100005174412e50f52f1fe4d2ae04cd11",
+        "width" : 320
+      }, {
+        "height" : 160,
+        "url" : "https://i.scdn.co/image/ab6761610000f178412e50f52f1fe4d2ae04cd11",
+        "width" : 160
+      } ],
+      "name" : "Jordin Sparks",
+      "popularity" : 67,
+      "type" : "artist",
+      "uri" : "spotify:artist:2AQjGvtT0pFYfxR3neFcvz"
+    }, {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/07DRdecWdrPljDGClOl3nL"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 26222
+      },
+      "genres" : [ "alternative pop rock", "neon pop punk", "pop emo", "pop punk" ],
+      "href" : "https://api.spotify.com/v1/artists/07DRdecWdrPljDGClOl3nL",
+      "id" : "07DRdecWdrPljDGClOl3nL",
+      "images" : [ {
+        "height" : 640,
+        "url" : "https://i.scdn.co/image/ab6761610000e5ebc26eaf1028de27119947d443",
+        "width" : 640
+      }, {
+        "height" : 320,
+        "url" : "https://i.scdn.co/image/ab67616100005174c26eaf1028de27119947d443",
+        "width" : 320
+      }, {
+        "height" : 160,
+        "url" : "https://i.scdn.co/image/ab6761610000f178c26eaf1028de27119947d443",
+        "width" : 160
+      } ],
+      "name" : "Sparks The Rescue",
+      "popularity" : 33,
+      "type" : "artist",
+      "uri" : "spotify:artist:07DRdecWdrPljDGClOl3nL"
+    }, {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/1u7OVFmWah4wQhOPIbUb8U"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 219529
+      },
+      "genres" : [ "big room", "edm", "electro house", "melbourne bounce", "melbourne bounce international", "pop dance" ],
+      "href" : "https://api.spotify.com/v1/artists/1u7OVFmWah4wQhOPIbUb8U",
+      "id" : "1u7OVFmWah4wQhOPIbUb8U",
+      "images" : [ {
+        "height" : 640,
+        "url" : "https://i.scdn.co/image/ab6761610000e5eb10ab862d65a375ca8c915fab",
+        "width" : 640
+      }, {
+        "height" : 320,
+        "url" : "https://i.scdn.co/image/ab6761610000517410ab862d65a375ca8c915fab",
+        "width" : 320
+      }, {
+        "height" : 160,
+        "url" : "https://i.scdn.co/image/ab6761610000f17810ab862d65a375ca8c915fab",
+        "width" : 160
+      } ],
+      "name" : "Will Sparks",
+      "popularity" : 66,
+      "type" : "artist",
+      "uri" : "spotify:artist:1u7OVFmWah4wQhOPIbUb8U"
+    }, {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/2pTCZ9C1fXdaVlv6d5EIXM"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 116280
+      },
+      "genres" : [ "chillwave", "shimmer psych", "vapor soul", "vapor twitch" ],
+      "href" : "https://api.spotify.com/v1/artists/2pTCZ9C1fXdaVlv6d5EIXM",
+      "id" : "2pTCZ9C1fXdaVlv6d5EIXM",
+      "images" : [ {
+        "height" : 640,
+        "url" : "https://i.scdn.co/image/ab6761610000e5eb49f22dff9937c0fbcc141b25",
+        "width" : 640
+      }, {
+        "height" : 320,
+        "url" : "https://i.scdn.co/image/ab6761610000517449f22dff9937c0fbcc141b25",
+        "width" : 320
+      }, {
+        "height" : 160,
+        "url" : "https://i.scdn.co/image/ab6761610000f17849f22dff9937c0fbcc141b25",
+        "width" : 160
+      } ],
+      "name" : "Chrome Sparks",
+      "popularity" : 52,
+      "type" : "artist",
+      "uri" : "spotify:artist:2pTCZ9C1fXdaVlv6d5EIXM"
+    }, {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/1Dn88PoQjnQgLTOaokePFz"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 2974
+      },
+      "genres" : [ ],
+      "href" : "https://api.spotify.com/v1/artists/1Dn88PoQjnQgLTOaokePFz",
+      "id" : "1Dn88PoQjnQgLTOaokePFz",
+      "images" : [ {
+        "height" : 640,
+        "url" : "https://i.scdn.co/image/ab6761610000e5eb98e423709081df48a7278992",
+        "width" : 640
+      }, {
+        "height" : 320,
+        "url" : "https://i.scdn.co/image/ab6761610000517498e423709081df48a7278992",
+        "width" : 320
+      }, {
+        "height" : 160,
+        "url" : "https://i.scdn.co/image/ab6761610000f17898e423709081df48a7278992",
+        "width" : 160
+      } ],
+      "name" : "Bright Sparks",
+      "popularity" : 56,
+      "type" : "artist",
+      "uri" : "spotify:artist:1Dn88PoQjnQgLTOaokePFz"
+    }, {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/01AYDbt7pHB8USB3a4fxL0"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 3
+      },
+      "genres" : [ ],
+      "href" : "https://api.spotify.com/v1/artists/01AYDbt7pHB8USB3a4fxL0",
+      "id" : "01AYDbt7pHB8USB3a4fxL0",
+      "images" : [ ],
+      "name" : "Sparks",
+      "popularity" : 20,
+      "type" : "artist",
+      "uri" : "spotify:artist:01AYDbt7pHB8USB3a4fxL0"
+    }, {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/50kceDjknh0CjwOko7kx7V"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 64497
+      },
+      "genres" : [ "big room", "deep big room", "electro house", "progressive electro house", "sky room" ],
+      "href" : "https://api.spotify.com/v1/artists/50kceDjknh0CjwOko7kx7V",
+      "id" : "50kceDjknh0CjwOko7kx7V",
+      "images" : [ {
+        "height" : 640,
+        "url" : "https://i.scdn.co/image/ab6761610000e5eb97b7c5c7b43c9e1fa35ce590",
+        "width" : 640
+      }, {
+        "height" : 320,
+        "url" : "https://i.scdn.co/image/ab6761610000517497b7c5c7b43c9e1fa35ce590",
+        "width" : 320
+      }, {
+        "height" : 160,
+        "url" : "https://i.scdn.co/image/ab6761610000f17897b7c5c7b43c9e1fa35ce590",
+        "width" : 160
+      } ],
+      "name" : "Jewelz & Sparks",
+      "popularity" : 50,
+      "type" : "artist",
+      "uri" : "spotify:artist:50kceDjknh0CjwOko7kx7V"
+    }, {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/4SiWXbwnfbEK00SQRdslv0"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 32962
+      },
+      "genres" : [ ],
+      "href" : "https://api.spotify.com/v1/artists/4SiWXbwnfbEK00SQRdslv0",
+      "id" : "4SiWXbwnfbEK00SQRdslv0",
+      "images" : [ {
+        "height" : 640,
+        "url" : "https://i.scdn.co/image/ab6761610000e5eb7cda6dcd5ab1c1f2aa6311c1",
+        "width" : 640
+      }, {
+        "height" : 320,
+        "url" : "https://i.scdn.co/image/ab676161000051747cda6dcd5ab1c1f2aa6311c1",
+        "width" : 320
+      }, {
+        "height" : 160,
+        "url" : "https://i.scdn.co/image/ab6761610000f1787cda6dcd5ab1c1f2aa6311c1",
+        "width" : 160
+      } ],
+      "name" : "Sparksi",
+      "popularity" : 38,
+      "type" : "artist",
+      "uri" : "spotify:artist:4SiWXbwnfbEK00SQRdslv0"
+    }, {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/1rNB96O30Md5JMUNgWwg99"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 9515
+      },
+      "genres" : [ "indiecoustica", "roots worship" ],
+      "href" : "https://api.spotify.com/v1/artists/1rNB96O30Md5JMUNgWwg99",
+      "id" : "1rNB96O30Md5JMUNgWwg99",
+      "images" : [ {
+        "height" : 640,
+        "url" : "https://i.scdn.co/image/ab6761610000e5ebc5dc31efa6e8a98659120957",
+        "width" : 640
+      }, {
+        "height" : 320,
+        "url" : "https://i.scdn.co/image/ab67616100005174c5dc31efa6e8a98659120957",
+        "width" : 320
+      }, {
+        "height" : 160,
+        "url" : "https://i.scdn.co/image/ab6761610000f178c5dc31efa6e8a98659120957",
+        "width" : 160
+      } ],
+      "name" : "Sarah Sparks",
+      "popularity" : 38,
+      "type" : "artist",
+      "uri" : "spotify:artist:1rNB96O30Md5JMUNgWwg99"
+    }, {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/0yijN7qikWuI3qIaA6x6F6"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 114
+      },
+      "genres" : [ ],
+      "href" : "https://api.spotify.com/v1/artists/0yijN7qikWuI3qIaA6x6F6",
+      "id" : "0yijN7qikWuI3qIaA6x6F6",
+      "images" : [ ],
+      "name" : "Sparks",
+      "popularity" : 15,
+      "type" : "artist",
+      "uri" : "spotify:artist:0yijN7qikWuI3qIaA6x6F6"
+    }, {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/05c6W2NfXx6jxO28OGfPRA"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 8328
+      },
+      "genres" : [ "bluegrass", "bluegrass gospel", "instrumental bluegrass", "old-time", "progressive bluegrass" ],
+      "href" : "https://api.spotify.com/v1/artists/05c6W2NfXx6jxO28OGfPRA",
+      "id" : "05c6W2NfXx6jxO28OGfPRA",
+      "images" : [ {
+        "height" : 464,
+        "url" : "https://i.scdn.co/image/93ca0bb08a368f6c9445d52ecf1702401ec06507",
+        "width" : 450
+      }, {
+        "height" : 206,
+        "url" : "https://i.scdn.co/image/050bf5255da8be9833598fbef7250ab5baba1227",
+        "width" : 200
+      }, {
+        "height" : 66,
+        "url" : "https://i.scdn.co/image/4b2ebcec74a2397e3e54c0e2b2e4db129cbbdc46",
+        "width" : 64
+      } ],
+      "name" : "Larry Sparks",
+      "popularity" : 32,
+      "type" : "artist",
+      "uri" : "spotify:artist:05c6W2NfXx6jxO28OGfPRA"
+    }, {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/3kOPviLsiuKCFTTsHc47lI"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 5185
+      },
+      "genres" : [ ],
+      "href" : "https://api.spotify.com/v1/artists/3kOPviLsiuKCFTTsHc47lI",
+      "id" : "3kOPviLsiuKCFTTsHc47lI",
+      "images" : [ {
+        "height" : 640,
+        "url" : "https://i.scdn.co/image/ab6761610000e5eb3578ce8689b2bb0eba85415c",
+        "width" : 640
+      }, {
+        "height" : 320,
+        "url" : "https://i.scdn.co/image/ab676161000051743578ce8689b2bb0eba85415c",
+        "width" : 320
+      }, {
+        "height" : 160,
+        "url" : "https://i.scdn.co/image/ab6761610000f1783578ce8689b2bb0eba85415c",
+        "width" : 160
+      } ],
+      "name" : "Clinton Sparks",
+      "popularity" : 34,
+      "type" : "artist",
+      "uri" : "spotify:artist:3kOPviLsiuKCFTTsHc47lI"
+    }, {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/07tmbQsiTfXekPkbovBERR"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 13040
+      },
+      "genres" : [ "neo-psychedelic" ],
+      "href" : "https://api.spotify.com/v1/artists/07tmbQsiTfXekPkbovBERR",
+      "id" : "07tmbQsiTfXekPkbovBERR",
+      "images" : [ {
+        "height" : 640,
+        "url" : "https://i.scdn.co/image/ab6761610000e5eb3622636420034afc39d79336",
+        "width" : 640
+      }, {
+        "height" : 320,
+        "url" : "https://i.scdn.co/image/ab676161000051743622636420034afc39d79336",
+        "width" : 320
+      }, {
+        "height" : 160,
+        "url" : "https://i.scdn.co/image/ab6761610000f1783622636420034afc39d79336",
+        "width" : 160
+      } ],
+      "name" : "Beachwood Sparks",
+      "popularity" : 34,
+      "type" : "artist",
+      "uri" : "spotify:artist:07tmbQsiTfXekPkbovBERR"
+    }, {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/7rnVXAl4bjbUK8Tm8HiUg1"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 7
+      },
+      "genres" : [ "instrumental lullaby" ],
+      "href" : "https://api.spotify.com/v1/artists/7rnVXAl4bjbUK8Tm8HiUg1",
+      "id" : "7rnVXAl4bjbUK8Tm8HiUg1",
+      "images" : [ {
+        "height" : 640,
+        "url" : "https://i.scdn.co/image/ab67616d0000b273468e05e6b9e994d4d97bc472",
+        "width" : 640
+      }, {
+        "height" : 300,
+        "url" : "https://i.scdn.co/image/ab67616d00001e02468e05e6b9e994d4d97bc472",
+        "width" : 300
+      }, {
+        "height" : 64,
+        "url" : "https://i.scdn.co/image/ab67616d00004851468e05e6b9e994d4d97bc472",
+        "width" : 64
+      } ],
+      "name" : "Blaire Sparks",
+      "popularity" : 36,
+      "type" : "artist",
+      "uri" : "spotify:artist:7rnVXAl4bjbUK8Tm8HiUg1"
+    }, {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/0OnPrsDBROxkpC3qbFnL6L"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 21825
+      },
+      "genres" : [ "dance rock", "scottish rock", "supergroup" ],
+      "href" : "https://api.spotify.com/v1/artists/0OnPrsDBROxkpC3qbFnL6L",
+      "id" : "0OnPrsDBROxkpC3qbFnL6L",
+      "images" : [ {
+        "height" : 1000,
+        "url" : "https://i.scdn.co/image/988650a1132fa85f04b1a5acf7f8bd5cc17ee900",
+        "width" : 1000
+      }, {
+        "height" : 640,
+        "url" : "https://i.scdn.co/image/de82903b01a28f480f69fe9779013fd990285a73",
+        "width" : 640
+      }, {
+        "height" : 200,
+        "url" : "https://i.scdn.co/image/d6040691b6c93cba775f092635e2c70655d4012e",
+        "width" : 200
+      }, {
+        "height" : 64,
+        "url" : "https://i.scdn.co/image/67434178d0c59aa2e55786ddb315a0e6e2a2d5ce",
+        "width" : 64
+      } ],
+      "name" : "FFS",
+      "popularity" : 39,
+      "type" : "artist",
+      "uri" : "spotify:artist:0OnPrsDBROxkpC3qbFnL6L"
+    }, {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/5L3tDES2g4W1GTuL6FDfj9"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 2406
+      },
+      "genres" : [ ],
+      "href" : "https://api.spotify.com/v1/artists/5L3tDES2g4W1GTuL6FDfj9",
+      "id" : "5L3tDES2g4W1GTuL6FDfj9",
+      "images" : [ {
+        "height" : 640,
+        "url" : "https://i.scdn.co/image/ab6761610000e5eb6ec9acf44d1a6f14afee532c",
+        "width" : 640
+      }, {
+        "height" : 320,
+        "url" : "https://i.scdn.co/image/ab676161000051746ec9acf44d1a6f14afee532c",
+        "width" : 320
+      }, {
+        "height" : 160,
+        "url" : "https://i.scdn.co/image/ab6761610000f1786ec9acf44d1a6f14afee532c",
+        "width" : 160
+      } ],
+      "name" : "Calvin Sparks",
+      "popularity" : 41,
+      "type" : "artist",
+      "uri" : "spotify:artist:5L3tDES2g4W1GTuL6FDfj9"
+    }, {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/1zuQZzeqzzlwUKVMYHvA87"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 3499
+      },
+      "genres" : [ "bass house", "electro house" ],
+      "href" : "https://api.spotify.com/v1/artists/1zuQZzeqzzlwUKVMYHvA87",
+      "id" : "1zuQZzeqzzlwUKVMYHvA87",
+      "images" : [ {
+        "height" : 640,
+        "url" : "https://i.scdn.co/image/ab6761610000e5eb5a9ebc8c8fd4e47e7f937a40",
+        "width" : 640
+      }, {
+        "height" : 320,
+        "url" : "https://i.scdn.co/image/ab676161000051745a9ebc8c8fd4e47e7f937a40",
+        "width" : 320
+      }, {
+        "height" : 160,
+        "url" : "https://i.scdn.co/image/ab6761610000f1785a9ebc8c8fd4e47e7f937a40",
+        "width" : 160
+      } ],
+      "name" : "Michael Sparks",
+      "popularity" : 36,
+      "type" : "artist",
+      "uri" : "spotify:artist:1zuQZzeqzzlwUKVMYHvA87"
+    }, {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/3vpOtbQO2ue0zifLcgj58S"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 536
+      },
+      "genres" : [ ],
+      "href" : "https://api.spotify.com/v1/artists/3vpOtbQO2ue0zifLcgj58S",
+      "id" : "3vpOtbQO2ue0zifLcgj58S",
+      "images" : [ {
+        "height" : 640,
+        "url" : "https://i.scdn.co/image/ab67616d0000b273657dab27877d73aa70320173",
+        "width" : 640
+      }, {
+        "height" : 300,
+        "url" : "https://i.scdn.co/image/ab67616d00001e02657dab27877d73aa70320173",
+        "width" : 300
+      }, {
+        "height" : 64,
+        "url" : "https://i.scdn.co/image/ab67616d00004851657dab27877d73aa70320173",
+        "width" : 64
+      } ],
+      "name" : "Shaz Sparks",
+      "popularity" : 34,
+      "type" : "artist",
+      "uri" : "spotify:artist:3vpOtbQO2ue0zifLcgj58S"
+    }, {
+      "external_urls" : {
+        "spotify" : "https://open.spotify.com/artist/3KfenkrbzqCZcJTA49nShf"
+      },
+      "followers" : {
+        "href" : null,
+        "total" : 71
+      },
+      "genres" : [ ],
+      "href" : "https://api.spotify.com/v1/artists/3KfenkrbzqCZcJTA49nShf",
+      "id" : "3KfenkrbzqCZcJTA49nShf",
+      "images" : [ {
+        "height" : 640,
+        "url" : "https://i.scdn.co/image/ab6761610000e5ebc9a46c865bc5bd4758ba274a",
+        "width" : 640
+      }, {
+        "height" : 320,
+        "url" : "https://i.scdn.co/image/ab67616100005174c9a46c865bc5bd4758ba274a",
+        "width" : 320
+      }, {
+        "height" : 160,
+        "url" : "https://i.scdn.co/image/ab6761610000f178c9a46c865bc5bd4758ba274a",
+        "width" : 160
+      } ],
+      "name" : "ZJ Sparks",
+      "popularity" : 33,
+      "type" : "artist",
+      "uri" : "spotify:artist:3KfenkrbzqCZcJTA49nShf"
+    } ],
+    "limit" : 20,
+    "next" : "https://api.spotify.com/v1/search?query=Sparks&type=artist&offset=20&limit=20",
+    "offset" : 0,
+    "previous" : null,
+    "total" : 751
+  }
+}
