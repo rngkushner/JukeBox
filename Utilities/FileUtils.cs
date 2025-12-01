@@ -1,14 +1,15 @@
 ﻿
+using MediaLibrary.BusinessObjects;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
-using System.Web;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
-using MediaLibrary.BusinessObjects;
+using System.Web;
+using System.Web.Configuration;
 using File = MediaLibrary.BusinessObjects.File;
-using Newtonsoft.Json;
-using System.Linq;
 
 namespace MediaLibrary.Utilities
 {
@@ -160,7 +161,7 @@ namespace MediaLibrary.Utilities
             return null;
         }
 
-        public static Dictionary<string, File> LoadLibrary(String libraryName)
+        public static Dictionary<string, ExtendedFile> LoadLibrary(string libraryName)
         {
             if(!String.IsNullOrEmpty(libraryName) && libraryName == "Default Library")
             {
@@ -170,8 +171,9 @@ namespace MediaLibrary.Utilities
             string[] files = Directory.GetFiles(FilesPath(), "lib_" + libraryName + ".json");
             if (files.Length > 0)
             {
-                return JsonConvert.DeserializeObject<Dictionary<string, File>>(Read(files[0]));
+                return JsonConvert.DeserializeObject<Dictionary<string, ExtendedFile>>(Read(files[0]));
             }
+
             return null;
         }
         public static Dictionary<string, ExtendedFile> LoadDefaultLibrary()
@@ -308,11 +310,16 @@ namespace MediaLibrary.Utilities
 
         private static string MediaPath(string file)
         {
-#if DEBUG
-            return Path.Combine(MEDIA_PATH, file);
-#else
-            return Path.Combine(HttpContext.Current.Server.MapPath(MEDIA_PATH), file);
-#endif
+            var musicPath = WebConfigurationManager.AppSettings["MusicPath"];
+
+            if (musicPath.StartsWith("C"))
+            {
+                return musicPath + file;
+            }
+            else
+            {
+                return HttpContext.Current.Server.MapPath(musicPath + file);
+            }
         }
 
 

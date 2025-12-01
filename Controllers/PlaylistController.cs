@@ -1,7 +1,6 @@
 ﻿using MediaLibrary.BusinessObjects;
 using MediaLibrary.Utilities;
 using Newtonsoft.Json;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
@@ -32,7 +31,6 @@ namespace MediaPlayerWebApp.Controllers
             {
                 id = FileUtils.ConvertFromBase64(id);
                 byte[] content = FileUtils.GetFileAsByteArray(id, FileUtils.LoadDefaultLibrary());
-
                 
                 res.Content = new ByteArrayContent(content);
             }

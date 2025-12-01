@@ -148,17 +148,20 @@ class PlayListManager {
     }
 
     setNukeList() {
-        let listingContainer = document.getElementById('nukeListContainer');
-        listingContainer.innerHTML = '';
-        let str = '';
+        if (document.querySelector("#nukeListContainer")) {
 
-        for (var key in tunerData) {
-            if (tunerData[key].nuke) {
-                let song = allSongs.get(key);
-                str += "<div class='NukeListRow'><div id='nuke_" + key + "'>" + song.title + "</div><div class='playlistPlayButton' id='deNuke_" + key + "'>Denuke</div></div>";                
+            let listingContainer = document.getElementById('nukeListContainer');
+            listingContainer.innerHTML = '';
+            let str = '';
+
+            for (var key in tunerData) {
+                if (tunerData[key].nuke) {
+                    let song = allSongs.get(key);
+                    str += "<div class='NukeListRow'><div id='nuke_" + key + "'>" + song.title + "</div><div class='playlistPlayButton' id='deNuke_" + key + "'>Denuke</div></div>";
+                }
             }
+            listingContainer.innerHTML = str;
         }
-        listingContainer.innerHTML = str;
     }
 
     setList(data) {
@@ -306,12 +309,13 @@ class PlayLibrarian {
             if (song) {
 
                 // skip songs on the nuke list.
-                if (!tunerData[s]) {
+                if (tunerData == null || !tunerData[s]) {
                     tempKeys.push(s);
 
                     //str += "<div class='PlaylistItem'>" + song.title + " - " + song.artist + "<img width='32px' height='32px' src='" + urlMod + "content/nuke.png' /></div>";
                     str += "<div class='PlaylistItem'>" + song.title + " - " + song.artist + "</div>";
                 }
+
             } else {
                 var audio = new Audio(urlMod + 'content/boom.mp3');
                 audio.play();
@@ -413,31 +417,6 @@ class PlayLibrarian {
         
     }
 
-    fetchMetaData(artist) {        
-        $.ajax({
-            url: "metadata/" + encodeURIComponent(artist),
-            method: "GET",
-            dataType: "json",
-            contentType: "application/json; charset=utf-8",
-            success: function (data) {
-                if (data !== null && data !== "") {
-                    var spotifyData = JSON.parse(data);
-                    if (spotifyData.artists.items.length > 0) {
-                        let item = spotifyData.artists.items[0];
-                        document.getElementById("spotifyArtist").innerText = artist;
-                        document.getElementById("spotifyArtistPageLink").href = item.external_urls.spotify;
-                        document.getElementById("spotifyImage").src = item.images[1].url;
-                        document.getElementById("spotifyData").style.display = "block";
-                    } else {
-                        document.getElementById("spotifyData").style.display = "none";
-                    } 
-                } else {
-                    document.getElementById("spotifyData").style.display = "none";
-                }               
-            }
-        });
-    }
-
     _shuffle() {
 
         var currentIndex = this.keys.length, temporaryValue, randomIndex;
@@ -487,11 +466,14 @@ let pl = null;
 let manager = null;
 
 window.addEventListener('load', (event) => {
-    pl = new PlayLibrarian();
+
+     pl = new PlayLibrarian();
 
     manager = new PlayListManager();
-    manager.fetchTunerData();     //includes nukelist
-    manager.loadPlaylistListings();
+    if (document.getElementById("ishidden").value === "False") {
+        manager.fetchTunerData();     //includes nukelist
+        manager.loadPlaylistListings();
+    }
 
     if (localStorage.getItem("playerVolume")) {
         var level = localStorage.getItem("playerVolume");        
@@ -500,145 +482,180 @@ window.addEventListener('load', (event) => {
     }
 
     // Play one song without playlist
-    document.getElementById("playlistListing").addEventListener("click", function (event) {
+    if (document.querySelector("#playlistListing")) {
+        document.getElementById("playlistListing").addEventListener("click", function (event) {
 
-        if (event.target.type === "submit") {
-            let x = {};
-            x["List"] = [event.target.dataset.id];
-            pl.filterToPlaylist(x);
-        } else {
-            manager.moveInPlayList(event.target);
-        }
-    });
-
-    // Play all selected songs without playlist
-    document.getElementById("playSelected").addEventListener("click", function (event) {
-        if (event.target.type === "submit") {
-            var list = {};
-            list.List = [];
-            
-            document.querySelectorAll(".PlayListEditorRow input:checked").forEach(e => {
-                if (e.parentElement.style.display !== "none") {                    
-                    list.List.push(e.id);
-                }
-            });
-            
-            pl.filterToPlaylist(list);
-        } else {
-            manager.moveInPlayList(event.target);
-        }
-    });
-
-    document.getElementById("selectAll").addEventListener("click", function (event) {
-        // select/unselect all visible 
-        let checkState = event.target.checked;
-
-        document.querySelectorAll(".PlayListEditorRow").forEach(e => {
-            let checkbox = e.getElementsByTagName("input")[0];
-            if (e.style.display === "block") {
-                checkbox.checked = checkState;
+            if (event.target.type === "submit") {
+                let x = {};
+                x["List"] = [event.target.dataset.id];
+                pl.filterToPlaylist(x);
+            } else {
+                manager.moveInPlayList(event.target);
             }
         });
-    });    
+    }
 
-    document.getElementById("visiblePlayer").addEventListener("ended", function (event) {
-        pl.getNextSong();
-    });
+    // Play all selected songs without playlist
+    if (document.querySelector("#playSelected")) {
+        document.getElementById("playSelected").addEventListener("click", function (event) {
+            if (event.target.type === "submit") {
+                var list = {};
+                list.List = [];
 
-    document.getElementById("shuffle").addEventListener("click", function (event) {
-        pl.makePlaylist();
-        pl.getNextSong();
-    });
+                document.querySelectorAll(".PlayListEditorRow input:checked").forEach(e => {
+                    if (e.parentElement.style.display !== "none") {
+                        list.List.push(e.id);
+                    }
+                });
 
-    document.getElementById("sortChrono").addEventListener("click", function (event) {
-
-        pl.makePlaylist();
-        pl.getNextSong();
-    });
-    
-    document.getElementById("next").addEventListener("click", function (event) {
-        pl.getNextSong();
-    });
-
-    document.getElementById("back").addEventListener("click", function (event) {
-        pl.getPreviousSong();
-    });
-
-    document.getElementById("createPlaylist").addEventListener("click", function (event) {
-        manager.buildPlaylist();
-        $('#editPlaylistContainer').show();
-        $('#allSongsContainer').show();
-    });
-
-    document.getElementById("showAllSongs").addEventListener("click", function (event) {
-        let button = event.target;
-        if(button.innerText === "Show All Songs") {
-            manager.buildPlaylist();
-            button.innerText = "Hide All Songs";
-            $('#allSongsContainer').show();
-        } else {
-            button.innerText = "Show All Songs";
-            $('#allSongsContainer').hide();
-        }
-    });
-
-    document.getElementById("playlistSongFilter").addEventListener("keyup", function (event) {
-        manager.filterPlaylist();
-    });
-
-    document.querySelectorAll(".filtersControls input").forEach(c => c.addEventListener("click", function (event) {
-            manager.filterPlaylist();
-        })
-    );
-    
-    document.getElementById("savePlaylist").addEventListener("click", function (event) {
-        manager.savePlaylist();
-    });
-
-    document.getElementById("cancelSavePlaylist").addEventListener("click", function (event) {
-        $('#editPlaylistContainer').hide();
-        document.getElementById("playlistName").value = "";
-    });
-
-    document.getElementById("playlistName").addEventListener("keydown", function (e) {
-        if (e.ctrlKey || e.altKey) {
-            e.preventDefault();
-        } else {
-            var key = e.keyCode;
-            var shift = e.shiftKey;
-            if (!((key === 8) || (key === 9) || (key === 32) || (key === 46) || (key >= 35 && key <= 40) || (shift === false && key >= 48 && key <= 57) || (key >= 65 && key <= 90))) {
-                e.preventDefault();
+                pl.filterToPlaylist(list);
+            } else {
+                manager.moveInPlayList(event.target);
             }
-        }
-    });
+        });
+    }
 
-    document.getElementById("playlistsListing").addEventListener("click", function (event) {
+    if (document.querySelector("#selectAll")) {
+        document.getElementById("selectAll").addEventListener("click", function (event) {
+            // select/unselect all visible 
+            let checkState = event.target.checked;
 
-        let playlistId = event.target.id;
-        if (playlistId.startsWith("delete_")) {
-            manager.deletePlaylist(playlistId);
-        } else if (playlistId.startsWith("edit_")) {
-            playlistId = playlistId.replace("edit_", "");
+            document.querySelectorAll(".PlayListEditorRow").forEach(e => {
+                let checkbox = e.getElementsByTagName("input")[0];
+                if (e.style.display === "block") {
+                    checkbox.checked = checkState;
+                }
+            });
+        });
+    }
+
+    if (document.querySelector("#visiblePlayer")) {
+
+        document.getElementById("visiblePlayer").addEventListener("ended", function (event) {
+            pl.getNextSong();
+        });
+
+        document.getElementById("visiblePlayer").addEventListener("volumechange", (event) => {
+            localStorage.setItem("playerVolume", event.target.volume);
+        }); 
+    }
+
+    if (document.querySelector("#shuffle")) {
+        document.getElementById("shuffle").addEventListener("click", function (event) {
+            pl.makePlaylist();
+            pl.getNextSong();
+        });
+    }
+
+    if (document.querySelector("#sortChrono")) {
+        document.getElementById("sortChrono").addEventListener("click", function (event) {
+
+            pl.makePlaylist();
+            pl.getNextSong();
+        });
+    }
+
+    if (document.querySelector("#next")) {
+        document.getElementById("next").addEventListener("click", function (event) {
+            pl.getNextSong();
+        });
+    }
+
+    if (document.querySelector("#back")) {
+        document.getElementById("back").addEventListener("click", function (event) {
+            pl.getPreviousSong();
+        });
+    }
+
+    if (document.querySelector("#createPlaylist")) {
+        document.getElementById("createPlaylist").addEventListener("click", function (event) {
             manager.buildPlaylist();
             $('#editPlaylistContainer').show();
             $('#allSongsContainer').show();
-            manager.loadPlaylistForDisplay(playlistId);
+        });
+    }
 
-        } else {
-            manager.loadPlaylist(playlistId);
-        }
-    });
+    if (document.querySelector("#showAllSongs")) {
+        document.getElementById("showAllSongs").addEventListener("click", function (event) {
+            let button = event.target;
+            if (button.innerText === "Show All Songs") {
+                manager.buildPlaylist();
+                button.innerText = "Hide All Songs";
+                $('#allSongsContainer').show();
+            } else {
+                button.innerText = "Show All Songs";
+                $('#allSongsContainer').hide();
+            }
+        });
+    }
 
-    document.getElementById("clearPlaylist").addEventListener("click", function (event) {
-        pl.resetPlaylist(true);
-    });
+    if (document.querySelector("#playlistSongFilter")) {
+        document.getElementById("playlistSongFilter").addEventListener("keyup", function (event) {
+            manager.filterPlaylist();
+        });
+    }
+     
+    document.querySelectorAll(".filtersControls input").forEach(c => c.addEventListener("click", function (event) {
+        manager.filterPlaylist();
+        })
+    );
 
-    document.getElementById("addNukeList").addEventListener("click", function (event) {
-        pl.nukePlayingSong();
-    });
+    if (document.querySelector("#savePlaylist")) {
+        document.getElementById("savePlaylist").addEventListener("click", function (event) {
+            manager.savePlaylist();
+        });
+    }
 
-    document.getElementById("visiblePlayer").addEventListener("volumechange", (event) => {
-        localStorage.setItem("playerVolume", event.target.volume);
-    });
+    if (document.querySelector("#cancelSavePlaylist")) {
+        document.getElementById("cancelSavePlaylist").addEventListener("click", function (event) {
+            $('#editPlaylistContainer').hide();
+            document.getElementById("playlistName").value = "";
+        });
+    }
+
+    if (document.querySelector("#playlistName")) {
+        document.getElementById("playlistName").addEventListener("keydown", function (e) {
+            if (e.ctrlKey || e.altKey) {
+                e.preventDefault();
+            } else {
+                var key = e.keyCode;
+                var shift = e.shiftKey;
+                if (!((key === 8) || (key === 9) || (key === 32) || (key === 46) || (key >= 35 && key <= 40) || (shift === false && key >= 48 && key <= 57) || (key >= 65 && key <= 90))) {
+                    e.preventDefault();
+                }
+            }
+        });
+    }
+
+    if (document.querySelector("#playlistsListing")) {
+        document.getElementById("playlistsListing").addEventListener("click", function (event) {
+
+            let playlistId = event.target.id;
+            if (playlistId.startsWith("delete_")) {
+                manager.deletePlaylist(playlistId);
+            } else if (playlistId.startsWith("edit_")) {
+                playlistId = playlistId.replace("edit_", "");
+                manager.buildPlaylist();
+                $('#editPlaylistContainer').show();
+                $('#allSongsContainer').show();
+                manager.loadPlaylistForDisplay(playlistId);
+
+            } else {
+                manager.loadPlaylist(playlistId);
+            }
+        });
+    }
+
+    if (document.querySelector("#clearPlaylist")) {
+        document.getElementById("clearPlaylist").addEventListener("click", function (event) {
+            pl.resetPlaylist(true);
+        });
+    }
+
+    if (document.querySelector("#addNukeList")) {
+        document.getElementById("addNukeList").addEventListener("click", function (event) {
+            pl.nukePlayingSong();
+        });
+    }
 
 });
