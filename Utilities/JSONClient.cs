@@ -9,7 +9,7 @@ namespace MP3Manager.JSONClient
     {
 
         private readonly HttpClient client = null;
-        private readonly string CLIENT_KEY = "BSAp1RlxoDkTd3kzHcxiOSk-iDEwiWz";
+        private readonly string CLIENT_KEY = "";
         private readonly string CLIENT_ENDPOINT = "https://api.search.brave.com/res/v1/web/search";
         private readonly string CLIENT_SEARCH_ENDPOINT = "https://api.search.brave.com/res/v1/summarizer/search?";
 
@@ -65,7 +65,7 @@ namespace MP3Manager.JSONClient
         //        return;
         //    }
 
-        //    //"POST" -H "Authorization: Basic Yjc3YmExN2U5NjRhNGYxMGJjNzZiMjAyM2ZiNWE4ZDI6NDE2Yjg4N2IwZTU0NDc2MWI5NjNhZTYwNmEzNTgwOTQ=" -d grant_type=client_credentials https://accounts.spotify.com/api/token
+        //    //"POST" -H "Authorization: Basic =" -d grant_type=client_credentials https://accounts.spotify.com/api/token
         //    var credentials = CLIENT_ID + ":" + CLIENT_SECRET;
         //    client.DefaultRequestHeaders.Accept.Clear();
         //    client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
