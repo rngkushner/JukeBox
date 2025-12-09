@@ -1,5 +1,9 @@
-﻿using MediaLibrary.BusinessObjects;
+﻿using JukeBox.Models;
+using MediaLibrary.BusinessObjects;
+using MP3Manager.JSONClient;
+using Newtonsoft.Json;
 using System.Collections.Generic;
+using System.Net.Http;
 using System.Text;
 
 namespace MediaLibrary.Utilities
@@ -46,7 +50,7 @@ namespace MediaLibrary.Utilities
             return sb.ToString();
         }
 
-        private static Dictionary<string, ExtendedFile> Find(string songKey, Dictionary<string, ExtendedFile> media)
+        public static Dictionary<string, ExtendedFile> Find(string songKey, Dictionary<string, ExtendedFile> media)
         {
             if (media.ContainsKey(songKey))
             {
@@ -54,6 +58,18 @@ namespace MediaLibrary.Utilities
             }
 
             return media;
+        }
+
+        public static string GetAIContent(string artist, string title)
+        {
+
+            JSONClient jsonClient = new JSONClient();
+            var result = jsonClient.Search($"{artist} {title} trivia").Result;
+
+            BraveAIResult braveResult = JsonConvert.DeserializeObject<BraveAIResult>(result);
+
+            return JsonConvert.SerializeObject(braveResult);
+
         }
     }
 }

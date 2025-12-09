@@ -32,9 +32,10 @@
             </div>
             <div id="playlist"></div>
         </div>
-        <div id="tunerSection">
-            @if (!publicVersion)
-            {
+        @if (!publicVersion)
+        {
+            <div id="tunerSection">
+
                 <div class="row">
                     <div class="col-lg-6">
                         <button id="addNukeList">Add to Nuke List</button>
@@ -51,10 +52,14 @@
                         </div>
                     </div>
                 </div>
-            }
+            </div>
+        }
         </div>
-    </div>
     <div class="col-lg-6">
+        <h2>Song Facts</h2>
+        <div>
+            <div id="triviabox"></div>
+        </div>
         <h2>Your Playlists</h2>
         <div>
             <div class='playlistRow'><div class='playlistPlayButton' id='clearPlaylist'>All Songs</div></div>

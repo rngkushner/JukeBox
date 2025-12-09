@@ -157,7 +157,9 @@ class PlayListManager {
             for (var key in tunerData) {
                 if (tunerData[key].nuke) {
                     let song = allSongs.get(key);
-                    str += "<div class='NukeListRow'><div id='nuke_" + key + "'>" + song.title + "</div><div class='playlistPlayButton' id='deNuke_" + key + "'>Denuke</div></div>";
+                    if (song) {
+                        str += "<div class='NukeListRow'><div id='nuke_" + key + "'>" + song.title + "</div><div class='playlistPlayButton' id='deNuke_" + key + "'>Denuke</div></div>";
+                    }
                 }
             }
             listingContainer.innerHTML = str;
@@ -349,7 +351,7 @@ class PlayLibrarian {
                 currentSong = this.allSongs.get(decodeURIComponent(this.keys[this.songIndex].toString()));
                 document.title = "Playing: " + currentSong.title + " - " + currentSong.artist;
 
-                //this.fetchMetaData(currentSong.artist);
+                this.fetchMetaData(currentSong.artist, currentSong.title);
                 player.src = urlMod + "api/playlist/" + decodeURIComponent(this.keys[this.songIndex].toString());
             }
         }
@@ -376,7 +378,7 @@ class PlayLibrarian {
 
                 currentSong = this.allSongs.get(decodeURIComponent(this.keys[this.songIndex].toString()));
                 document.title = "Playing: " + currentSong.title + " - " + currentSong.artist;
-                //this.fetchMetaData(currentSong.artist);
+                this.fetchMetaData(currentSong.artist, currentSong.title);
                 player.src = urlMod + "api/playlist/" + decodeURIComponent(this.keys[this.songIndex].toString());
             }
         }
@@ -415,6 +417,27 @@ class PlayLibrarian {
             
         }
         
+    }
+
+    fetchMetaData(artist, title) {
+        document.getElementById("triviabox").innerHTML = '';
+        $.ajax({
+            url: `${urlMod}songinfo/${artist}/${title}`,
+            method: "get",
+            dataType: "json",
+            contentType: "application/json; charset=utf-8",
+            data: "{}",
+            success: function (data) {                
+                if (data && data.infobox && data.infobox.results && data.infobox.results.length > 0) {
+
+                    var infoDiv = document.getElementById("triviabox");
+                    var moreInfo = `<a href='${data.infobox.results[0].url}' target=_blank>more</a>`;
+                    var description = data.infobox.results[0].long_desc;
+
+                    infoDiv.innerHTML = `${description} ${moreInfo}`;
+                }
+            }
+        });
     }
 
     _shuffle() {

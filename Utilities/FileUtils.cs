@@ -227,22 +227,6 @@ namespace MediaLibrary.Utilities
             Write("tunerdata.json", tunerData);
         }
 
-       /// <summary>
-        /// Saves the JSON result from Spotify by ALBUM
-        /// </summary>
-        /// <param name="artistId"></param>
-        /// <param name="json"></param>
-        public static string FetchSpotifyMeta(string artistId)
-        {
-            var fileName = "spotify_" + ConvertToBase64(artistId) + ".json";
-            if (System.IO.File.Exists(FilesPath(fileName)))
-            {
-                return Read(FilesPath(fileName));
-            }
-
-            return string.Empty;
-        }
-
         public static void DeletePlaylist(string playlistId)
         {
             playlistId = playlistId.Split('_')[1];
