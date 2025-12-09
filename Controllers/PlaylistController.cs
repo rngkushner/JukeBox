@@ -1,7 +1,8 @@
-﻿using MediaLibrary.BusinessObjects;
+﻿using JukeBox.Models;
+using MediaLibrary.BusinessObjects;
 using MediaLibrary.Utilities;
+using MP3Manager.JSONClient;
 using Newtonsoft.Json;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
@@ -32,7 +33,6 @@ namespace MediaPlayerWebApp.Controllers
             {
                 id = FileUtils.ConvertFromBase64(id);
                 byte[] content = FileUtils.GetFileAsByteArray(id, FileUtils.LoadDefaultLibrary());
-
                 
                 res.Content = new ByteArrayContent(content);
             }
@@ -109,15 +109,6 @@ namespace MediaPlayerWebApp.Controllers
             return res;
         }
 
-        [Route("~/metadata/{artist}")]
-        [AcceptVerbs("GET")]
-        public HttpResponseMessage GetSpotifyData(string artist)        {
-
-            var res = Request.CreateResponse(HttpStatusCode.OK);
-            res.Content = new StringContent(JsonConvert.SerializeObject(FileUtils.FetchSpotifyMeta(artist)));
-
-            return res;
-        }
 
         [Route("~/defaultlibrary")]
         [AcceptVerbs("GET")]
@@ -139,20 +130,6 @@ namespace MediaPlayerWebApp.Controllers
             return res;
         }
 
-        /// <summary>
-        /// Accepts file uploads, creates meta tags and writes it to the directory.
-        /// </summary>
-        /// <param name="artist"></param>
-        /// <returns></returns>
-        [Route("~/files/upload")]
-        [AcceptVerbs("POST")]
-        public HttpResponseMessage AddFile(string artist)
-        {
-            var res = Request.CreateResponse(HttpStatusCode.OK);
-            res.Content = new StringContent(FileUtils.FetchSpotifyMeta(artist));
-
-            return res;
-        }
 
         [Route("~/tunerdata")]
         [AcceptVerbs("GET")]
@@ -160,6 +137,16 @@ namespace MediaPlayerWebApp.Controllers
         {
             var res = Request.CreateResponse(HttpStatusCode.OK);
             res.Content = new StringContent(FileUtils.FetchTunerData());
+
+            return res;
+        }
+
+        [Route("~/songinfo/{artist}/{title}")]
+        [AcceptVerbs("GET")]
+        public HttpResponseMessage GetSongInfo(string artist, string title)
+        {
+            var res = Request.CreateResponse(HttpStatusCode.OK);
+            res.Content = new StringContent(HTMLHelper.GetAIContent(artist, title));
 
             return res;
         }
