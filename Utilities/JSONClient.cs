@@ -22,7 +22,7 @@ namespace MP3Manager.JSONClient
         /*
          * this is the first call. 
             curl -s --compressed "https://api.search.brave.com/res/v1/web/search?q=devo+whip+it&summary=1" 
-                    -H "x-subscription-token: BSAp1RlxoDkTd3kzHcxiOSk-iDEwiWz" 
+                    -H "x-subscription-token:  
                     -H "Api-Version": "2024-04-23"
 
            in the result is a summarizer key to be used in the second call: 	
@@ -56,32 +56,5 @@ namespace MP3Manager.JSONClient
 
             return retn;
         }
-
-        //private async Task GetAuthToken(bool force = false)
-        //{
-
-        //    if (authToken != null && force == false)
-        //    {
-        //        return;
-        //    }
-
-        //    //"POST" -H "Authorization: Basic =" -d grant_type=client_credentials https://accounts.spotify.com/api/token
-        //    var credentials = CLIENT_ID + ":" + CLIENT_SECRET;
-        //    client.DefaultRequestHeaders.Accept.Clear();
-        //    client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-
-        //    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", FileUtils.ConvertToBase64(credentials));
-
-        //    List<KeyValuePair<string, string>> requestData = new List<KeyValuePair<string, string>>();
-        //    requestData.Add(new KeyValuePair<string, string>("grant_type", "client_credentials"));
-
-        //    FormUrlEncodedContent requestBody = new FormUrlEncodedContent(requestData);
-
-        //    var request = await client.PostAsync("https://accounts.spotify.com/api/token", requestBody);
-        //    var response = await request.Content.ReadAsStringAsync(); //.ConfigureAwait(false);
-
-        //    authToken = JsonConvert.DeserializeObject<AccessToken>(response);
-        //}
-
     }
 }
