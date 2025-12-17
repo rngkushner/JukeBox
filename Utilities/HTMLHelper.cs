@@ -3,7 +3,6 @@ using MediaLibrary.BusinessObjects;
 using MP3Manager.JSONClient;
 using Newtonsoft.Json;
 using System.Collections.Generic;
-using System.Net.Http;
 using System.Text;
 
 namespace MediaLibrary.Utilities
@@ -60,16 +59,15 @@ namespace MediaLibrary.Utilities
             return media;
         }
 
-        public static string GetAIContent(string artist, string title)
-        {
+        public static SearchResult GetAIContent(string artist, string title)
+        {            
 
             JSONClient jsonClient = new JSONClient();
             var result = jsonClient.Search($"{artist} {title} trivia").Result;
 
             BraveAIResult braveResult = JsonConvert.DeserializeObject<BraveAIResult>(result);
 
-            return JsonConvert.SerializeObject(braveResult);
-
+            return braveResult.GetResult();
         }
     }
 }

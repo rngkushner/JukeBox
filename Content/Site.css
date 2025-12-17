@@ -1,11 +1,17 @@
 ﻿Body {
-    font-family: Verdana, Arial, sans-serif;
+    font-family: 'Arial Rounded MT', Arial, sans-serif;
+    font-weight: bold;
     font-size: 10pt;
+    color: #ffffff;
+    background-color: #303030;
+    /*
     background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
     background-size: 400% 400%;
     animation: gradient 15s ease infinite;
+    */
 }
 
+/*
 @keyframes gradient {
     0% {
         background-position: 0% 50%;
@@ -19,10 +25,14 @@
         background-position: 0% 50%;
     }
 }
+*/
 
-Button {
-    background-color: #000000;
-    color: #66FF00;
+.dark-grey {
+    background-color: #090909;
+}
+
+#allSongsContainer {
+    padding: 4px;
 }
 
 .OneSong {
@@ -53,7 +63,8 @@ Button {
 }
 
 #playlist {
-    height: 80px;
+    margin-top: 8px;
+    height: 120px;
     overflow-y: auto;
     background-color: #909090;
     margin-bottom: 8px;
@@ -77,15 +88,22 @@ Button {
 }
 
 #playerContainer {
+    padding: 4px;
     background-color: #909090;
     border: 1pt black solid;
     border-radius: 10px;
 }
 
+#tunerSection {
+    margin: 4px;
+}
+
+/*
 .playerControl {
     padding: 8px;
     margin-left: 5px;
 }
+*/
 
 #pacmanwtf {
     cursor: pointer;
@@ -94,15 +112,10 @@ Button {
 }
 
 .playlistRow DIV {
-    display: inline-block;
-    cursor: pointer;
     margin: 5px;
     padding: 2px;
-    border: 1pt solid #333333;
-    border-radius: 8px;
-    box-shadow: 2px 1px 1px black;
-    background-color: #ffffff;
-    opacity: .7;
+    display: inline-block;
+    cursor: pointer;
 }
 
 .deletePlaylist {
@@ -136,22 +149,12 @@ Button {
 }
 
 .PlayListEditorRow {
+    margin: 2px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-.spotifyWindow {
-    display: none;
-    opacity: .8;
-    border-radius: 5px;
-    background-color:#ffffff;
-}
-
-#spotifyArtist {
-    margin-left: 5px;
-    display: inline;
-}
 
 .PlaylistItem IMG{
     margin-left: 10px;
@@ -160,4 +163,15 @@ Button {
 #triviabox {
     max-height: 15vw;
     overflow-y: auto;
+    margin: 4px;
+    padding: 4px;
+    border-radius: 10px;
+    background-color: #090909;
+}
+
+.displayArea {
+    margin: 4px 4px 8px 4px;
+    padding: 4px;
+    border-radius: 10px;
+    background-color: #090909;
 }

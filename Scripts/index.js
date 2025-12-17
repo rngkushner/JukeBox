@@ -15,8 +15,8 @@ class PlayListManager {
         let str = '';
         for (const s of allSongs.keys()) {
             let song = allSongs.get(s);
-            str += "<div class='PlayListEditorRow'><input type='checkbox' id='" + s + "' /> " +
-                "<button data-id='" + s + "' >&nbsp;>&nbsp;</button> " +
+            str += "<div class='PlayListEditorRow' style='display:block'><input class='form-check-input' type='checkbox' id='" + s + "' /> " +
+                "<button class='btn btn-success btn-sm' data-id='" + s + "' >&nbsp;>&nbsp;</button> " +
                 song.title + " - " + song.artist + " - " + song.album + "</div>";
         };
 
@@ -158,7 +158,7 @@ class PlayListManager {
                 if (tunerData[key].nuke) {
                     let song = allSongs.get(key);
                     if (song) {
-                        str += "<div class='NukeListRow'><div id='nuke_" + key + "'>" + song.title + "</div><div class='playlistPlayButton' id='deNuke_" + key + "'>Denuke</div></div>";
+                        str += "<div class='NukeListRow'><div id='nuke_" + key + "'>" + song.title + "</div><div class='btn btn-success btn-sm' id='deNuke_" + key + "'>Denuke</div></div>";
                     }
                 }
             }
@@ -178,7 +178,7 @@ class PlayListManager {
             option.text = name;
             playlistSelect.options.add(option);
 
-            str += "<div class='playlistRow'><div class='playlistPlayButton' id='" + name + "'>" + name +
+            str += "<div class='playlistRow'><div class='btn btn-success btn-sm' id='" + name + "'>" + name +
                 "</div> <div class='deletePlaylist' id='delete_" + name + "'>Delete</div>" +
                 "<div class='editPlaylist' id='edit_" + name + "'>Edit</div> </div>";
 
@@ -274,7 +274,7 @@ class PlayLibrarian {
         this._clearChecks(false);
 
         this.makePlaylist();
-        this.getNextSong();
+        this.getNextSong(true);
 
         if (!startPlayer) {
             let player = document.getElementById("visiblePlayer");
@@ -286,7 +286,7 @@ class PlayLibrarian {
         pl.keys = playlistSongs.List;
 
         pl.makePlaylist();
-        pl.getNextSong();
+        pl.getNextSong(true);
     }
 
     makePlaylist() {
@@ -329,12 +329,15 @@ class PlayLibrarian {
         document.getElementById("playlist").innerHTML = str;
     }
 
-    getNextSong() {
+    getNextSong(dontIncrement) {
         let player = document.getElementById("visiblePlayer");
         if (this.allSongs !== null && this.allSongs.size > 0) {
 
             let lastSongIndex = this.songIndex;
-            this.songIndex++;
+
+            if (!dontIncrement) {
+                this.songIndex++;
+            }
 
             if (this.keys.length <= this.songIndex) {
                 this.songIndex = 0;
@@ -350,8 +353,7 @@ class PlayLibrarian {
 
                 currentSong = this.allSongs.get(decodeURIComponent(this.keys[this.songIndex].toString()));
                 document.title = "Playing: " + currentSong.title + " - " + currentSong.artist;
-
-                this.fetchMetaData(currentSong.artist, currentSong.title);
+                
                 player.src = urlMod + "api/playlist/" + decodeURIComponent(this.keys[this.songIndex].toString());
             }
         }
@@ -370,7 +372,8 @@ class PlayLibrarian {
 
             //PlaylistItem
             $('.PlaylistItem:nth-child(' + (lastSong + 1) + ')').removeClass('NowPlaying');
-            let currentSong = $('.PlaylistItem:nth-child(' + (this.songIndex + 1) + ')');
+            //**gk
+            currentSong = $('.PlaylistItem:nth-child(' + (this.songIndex + 1) + ')');
             if (currentSong) {
                 currentSong.addClass('NowPlaying');
 
@@ -378,7 +381,7 @@ class PlayLibrarian {
 
                 currentSong = this.allSongs.get(decodeURIComponent(this.keys[this.songIndex].toString()));
                 document.title = "Playing: " + currentSong.title + " - " + currentSong.artist;
-                this.fetchMetaData(currentSong.artist, currentSong.title);
+
                 player.src = urlMod + "api/playlist/" + decodeURIComponent(this.keys[this.songIndex].toString());
             }
         }
@@ -407,7 +410,7 @@ class PlayLibrarian {
                     audio.play();
 
                     // remove the song from the main playlist
-                    pl.getNextSong();
+                    pl.getNextSong(true);
 
                     // reload the nuke list
                     manager.fetchTunerData();
@@ -421,23 +424,34 @@ class PlayLibrarian {
 
     fetchMetaData(artist, title) {
         document.getElementById("triviabox").innerHTML = '';
-        $.ajax({
-            url: `${urlMod}songinfo/${artist}/${title}`,
-            method: "get",
-            dataType: "json",
-            contentType: "application/json; charset=utf-8",
-            data: "{}",
-            success: function (data) {                
-                if (data && data.infobox && data.infobox.results && data.infobox.results.length > 0) {
 
-                    var infoDiv = document.getElementById("triviabox");
-                    var moreInfo = `<a href='${data.infobox.results[0].url}' target=_blank>more</a>`;
-                    var description = data.infobox.results[0].long_desc;
+        if (artist && title) {
+            $.ajax({
+                url: `${urlMod}songinfo/${artist}/${title}`,
+                method: "get",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                data: "{}",
+                success: function (data) {                
+                    if (data) {
 
-                    infoDiv.innerHTML = `${description} ${moreInfo}`;
+                        var infoDiv = document.getElementById("triviabox");
+
+                        infoDiv.innerHTML = data.Content;
+                    }
                 }
-            }
-        });
+            });
+        }
+    }
+
+    toggleEditorVisibility() {
+        let button = document.getElementById("showAllSongs");
+
+        if (button.innerText === "Show All Songs") {
+            button.innerText = "Hide All Songs";
+        } else {
+            button.innerText = "Show All Songs";
+        }
     }
 
     _shuffle() {
@@ -490,9 +504,9 @@ let manager = null;
 
 window.addEventListener('load', (event) => {
 
-     pl = new PlayLibrarian();
-
+    pl = new PlayLibrarian();
     manager = new PlayListManager();
+
     if (document.getElementById("ishidden").value === "False") {
         manager.fetchTunerData();     //includes nukelist
         manager.loadPlaylistListings();
@@ -566,7 +580,7 @@ window.addEventListener('load', (event) => {
     if (document.querySelector("#shuffle")) {
         document.getElementById("shuffle").addEventListener("click", function (event) {
             pl.makePlaylist();
-            pl.getNextSong();
+            pl.getNextSong(true);
         });
     }
 
@@ -574,7 +588,7 @@ window.addEventListener('load', (event) => {
         document.getElementById("sortChrono").addEventListener("click", function (event) {
 
             pl.makePlaylist();
-            pl.getNextSong();
+            pl.getNextSong(true);
         });
     }
 
@@ -632,6 +646,8 @@ window.addEventListener('load', (event) => {
     if (document.querySelector("#cancelSavePlaylist")) {
         document.getElementById("cancelSavePlaylist").addEventListener("click", function (event) {
             $('#editPlaylistContainer').hide();
+            $('#allSongsContainer').hide();
+            pl.toggleEditorVisibility();
             document.getElementById("playlistName").value = "";
         });
     }
@@ -662,6 +678,7 @@ window.addEventListener('load', (event) => {
                 $('#editPlaylistContainer').show();
                 $('#allSongsContainer').show();
                 manager.loadPlaylistForDisplay(playlistId);
+                pl.toggleEditorVisibility();
 
             } else {
                 manager.loadPlaylist(playlistId);
@@ -681,4 +698,12 @@ window.addEventListener('load', (event) => {
         });
     }
 
+    if (document.querySelector("#fetchMeta")) {
+        document.getElementById("fetchMeta").addEventListener("click", function (event) {
+            if (currentSong) {
+                pl.fetchMetaData(currentSong.artist, currentSong.title);
+            }
+        });
+    }
+    
 });

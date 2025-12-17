@@ -1,9 +1,11 @@
 ﻿using System.Web.Mvc;
+using System.Web.Security;
 
 namespace MediaPlayerWebApp.Controllers
 {
     public class HomeController : Controller
     {
+        [Authorize]
         [AcceptVerbs("GET")]
         public ActionResult Index(TunesRequest request)
         {
@@ -13,10 +15,32 @@ namespace MediaPlayerWebApp.Controllers
             return View(request);
         }
 
+        [Authorize]
         [AcceptVerbs("GET")]
         public ActionResult PlayRequest(string songRequest)
         {
             return View("Index", new TunesRequest{ value = songRequest } );
+        }
+
+        [AllowAnonymous]
+        [AcceptVerbs("GET")]
+        public ActionResult Login()
+        {
+            return View();
+        }
+
+        [AllowAnonymous]
+        [AcceptVerbs("POST")]
+        public ActionResult Login(string secret)
+        {
+            if (secret == "8675309")
+            {
+                //System.Web.Security.FormsAuthentication.SetAuthCookie("rocker", false);
+                FormsAuthentication.SetAuthCookie("rocker", true);
+                Response.Redirect(FormsAuthentication.DefaultUrl);
+            }
+
+            return View();
         }
     }
 }
