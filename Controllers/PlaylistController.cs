@@ -11,6 +11,7 @@ using System.Web.Http;
 
 namespace MediaPlayerWebApp.Controllers
 {
+    [Authorize]
     public class PlaylistController : ApiController
     {
         // GET api/playlist 
@@ -146,7 +147,7 @@ namespace MediaPlayerWebApp.Controllers
         public HttpResponseMessage GetSongInfo(string artist, string title)
         {
             var res = Request.CreateResponse(HttpStatusCode.OK);
-            res.Content = new StringContent(HTMLHelper.GetAIContent(artist, title));
+            res.Content = new StringContent(JsonConvert.SerializeObject(HTMLHelper.GetAIContent(artist, title)));
 
             return res;
         }

@@ -1,5 +1,4 @@
 ﻿using System.Net.Http;
-using System.Net.Http.Headers;
 using System.Threading.Tasks;
 using System.Web;
 
@@ -9,9 +8,9 @@ namespace MP3Manager.JSONClient
     {
 
         private readonly HttpClient client = null;
-        private readonly string CLIENT_KEY = "";
+        private readonly string CLIENT_KEY = "BSAp1RlxoDkTd3kzHcxiOSk-iDEwiWz";
         private readonly string CLIENT_ENDPOINT = "https://api.search.brave.com/res/v1/web/search";
-        private readonly string CLIENT_SEARCH_ENDPOINT = "https://api.search.brave.com/res/v1/summarizer/search?";
+        private readonly string CLIENT_SUMMARIZER_ENDPOINT = "https://api.search.brave.com/res/v1/summarizer/search";
 
         public JSONClient()
         {
@@ -44,6 +43,25 @@ namespace MP3Manager.JSONClient
 
             query = HttpUtility.UrlEncode(query);
             string url = $"{CLIENT_ENDPOINT}?q={query}&summary=1";
+
+            var request = new HttpRequestMessage(HttpMethod.Get, url);
+            request.Headers.Add("x-subscription-token", CLIENT_KEY);
+            //request.Headers.Add("Api-Version", "2024-04-23");
+            //request.Headers.Add("Accept-Encoding", "gzip");
+            request.Headers.Add("Accept", "application/json");
+
+            var response = client.SendAsync(request).Result;
+            retn = await response.Content.ReadAsStringAsync(); //.ConfigureAwait(false);
+
+            return retn;
+        }
+
+        public async Task<string> Summarizer(string query)
+        {
+            string retn = string.Empty;
+
+            query = HttpUtility.UrlEncode(query);
+            string url = $"{CLIENT_SUMMARIZER_ENDPOINT}?key={query}&entity_info=1";
 
             var request = new HttpRequestMessage(HttpMethod.Get, url);
             request.Headers.Add("x-subscription-token", CLIENT_KEY);
