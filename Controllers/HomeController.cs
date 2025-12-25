@@ -35,7 +35,6 @@ namespace MediaPlayerWebApp.Controllers
         {
             if (secret == "8675309")
             {
-                //System.Web.Security.FormsAuthentication.SetAuthCookie("rocker", false);
                 FormsAuthentication.SetAuthCookie("rocker", true);
                 Response.Redirect(FormsAuthentication.DefaultUrl);
             }
