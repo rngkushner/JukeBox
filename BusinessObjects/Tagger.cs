@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 
 namespace MediaLibrary.BusinessObjects
 {
+    /// <summary>
+    /// This class is currently not used. It is intended to tag MP3 files in a multithreaded way
+    /// </summary>
     public class Tagger
     {
         public List<string> Exceptions { get; set; }
@@ -78,9 +81,9 @@ namespace MediaLibrary.BusinessObjects
                     if(!FileHasPath(existingFile, filePath) && existingFile.Artist == mp3.Tag.FirstAlbumArtist)                    
                     {
                         existingFile.Paths.Add(filePath);
-                        if(String.IsNullOrEmpty(existingFile.Title))
+                        if(string.IsNullOrEmpty(existingFile.Title))
                         {
-                            if(String.IsNullOrEmpty(mp3.Tag.Title))
+                            if(string.IsNullOrEmpty(mp3.Tag.Title))
                             {
                                 existingFile.Title = fileNameOnly;
                                 existingFile.fixName = true;
@@ -95,9 +98,9 @@ namespace MediaLibrary.BusinessObjects
                             //uuuh
                         }
                         
-                        existingFile.Album = !String.IsNullOrEmpty(existingFile.Album) ? existingFile.Album : mp3.Tag.Album;
-                        existingFile.Artist = !String.IsNullOrEmpty(existingFile.Artist) ? existingFile.Artist : mp3.Tag.FirstAlbumArtist;
-                        existingFile.Genre = !String.IsNullOrEmpty(existingFile.Genre) ? existingFile.Genre : mp3.Tag.FirstGenre;
+                        existingFile.Album = !string.IsNullOrEmpty(existingFile.Album) ? existingFile.Album : mp3.Tag.Album;
+                        existingFile.Artist = !string.IsNullOrEmpty(existingFile.Artist) ? existingFile.Artist : mp3.Tag.FirstAlbumArtist;
+                        existingFile.Genre = !string.IsNullOrEmpty(existingFile.Genre) ? existingFile.Genre : mp3.Tag.FirstGenre;
                     }
                     else
                     {

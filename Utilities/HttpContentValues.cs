@@ -5,10 +5,10 @@ namespace MediaLibrary.Utilities
 {
     public class HttpContentValues : Dictionary<string, List<string>>
     {
-        public void Parse(string contentString)
+        public void Parse(string contentstring)
         {
             //"name=weef&songs%5B%5D=MTAgU2FpbC5tcDM%3D&songs%5B%5D=MjY5Xy1fR2VvcmdlX0hhcnJpc29uXy1fQWxsX1Rob3NlX1llYXJzX0Fnby5tcDM%3D"
-            string[] pairs = contentString.Split(new char[] { '&' });
+            string[] pairs = contentstring.Split(new char[] { '&' });
 
             foreach(string pair in pairs)
             {

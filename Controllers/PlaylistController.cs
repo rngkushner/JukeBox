@@ -1,7 +1,5 @@
-﻿using JukeBox.Models;
-using MediaLibrary.BusinessObjects;
+﻿using MediaLibrary.BusinessObjects;
 using MediaLibrary.Utilities;
-using MP3Manager.JSONClient;
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.Linq;

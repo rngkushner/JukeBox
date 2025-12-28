@@ -1,12 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
+﻿using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
 
 namespace MediaLibrary.BusinessObjects
 {
+    /// <summary>
+    /// This class is currently not used. It is intended to crawl a directory structure
+    /// </summary>
     public class Crawler
     {
         private List<string> FileList;

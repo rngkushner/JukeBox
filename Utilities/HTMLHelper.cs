@@ -7,6 +7,9 @@ using System.Text;
 
 namespace MediaLibrary.Utilities
 {
+    /// <summary>
+    /// This class supports the code behind of the CSHTML pages
+    /// </summary>
     public class HTMLHelper
     {
         public static string GenerateInPagePlaylist(TunesRequest request)
