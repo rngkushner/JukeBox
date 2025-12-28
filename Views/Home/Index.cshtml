@@ -3,10 +3,12 @@
 
 @model TunesRequest
 
-@{ 
+@{
     bool publicVersion = WebConfigurationManager.AppSettings["DeployedVersion"].Equals("true") ? true : false;
 }
- 
+@section Scripts {
+    @Scripts.Render("~/scripts/index.js")
+}
 <div class="row dark-grey">
     <div class="col-lg-12">
         <h1>Project Wurlitzer - The Web Based Jukebox</h1>
@@ -71,7 +73,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-12">
                                 <div id="nukeListContainer">
 
                                 </div>
@@ -80,7 +82,7 @@
                     </div>
                 </div>
             </div>
-         }
+        }
     </div>
     <div class="col-lg-6">
         <h2>Song Facts</h2><button id="fetchMeta" class="btn btn-success btn-sm">Get Some Facts!</button>
@@ -168,4 +170,6 @@
         </div>
     </div>
     @Html.Hidden("ishidden", @publicVersion)
+    @Html.Hidden("playerAuto", Model.autoplay)
 </div>
+

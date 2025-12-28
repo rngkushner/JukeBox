@@ -54,10 +54,11 @@ namespace JukeBox.Models
 
             // use infobox if available
             if (infobox?.results != null && infobox.results.Count > 0)
-            {
+            {                
                 var result = infobox.results[0];
+                string host = new System.Uri(result.url).Host;
                 searchResult.Source = "Infobox";
-                searchResult.Content = $"{result.long_desc} <a href='{result.url}' _target='blank'>more</a>";
+                searchResult.Content = $"{result.long_desc} <a href='{result.url}' target='_blank'>more (source: {host})</a>";
             }
             else if (web?.results != null && web.results.Count > 0)
             {
@@ -74,8 +75,9 @@ namespace JukeBox.Models
                             {
                                 if (!string.IsNullOrEmpty(snippet) && snippet.Length > 50)
                                 {
+                                    string host = new System.Uri(wr.url).Host;
                                     searchResult.Source = "Web";
-                                    searchResult.Content = $"{snippet} <a href='{wr.url}' _target='blank'>more</a>";
+                                    searchResult.Content = $"{snippet} <a href='{wr.url}' target='_blank'>more (source: {host})</a>";
                                     return searchResult;
                                 }
                             }

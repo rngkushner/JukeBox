@@ -179,8 +179,8 @@ class PlayListManager {
             playlistSelect.options.add(option);
 
             str += "<div class='playlistRow'><div class='btn btn-success btn-sm' id='" + name + "'>" + name +
-                "</div> <div class='deletePlaylist' id='delete_" + name + "'>Delete</div>" +
-                "<div class='editPlaylist' id='edit_" + name + "'>Edit</div> </div>";
+                "</div> <div class='playlistLink' id='delete_" + name + "'>Delete</div>" +
+                "<div class='playlistLink' id='edit_" + name + "'>Edit</div> </div>";
 
         }
         listingContainer.innerHTML = str;
@@ -190,7 +190,21 @@ class PlayListManager {
         this._loadPlaylistAjax(encodeURIComponent(playlistId), pl.filterToPlaylist);
     }
 
-    loadPlaylistForDisplay(playlistId) {
+    // If a playlist or single song is chosen
+    loadSpecial() {
+        var list = {};
+        list.List = [];
+
+        document.getElementById("clearPlaylist").style.animation = 'none';
+        debugger;
+        allSongs.keys().forEach(e => {
+            list.List.push(e);
+        });
+
+        pl.filterToPlaylist(list);
+    }
+
+    loadPlaylistForEdit(playlistId) {
         document.getElementById("playlistName").value = decodeURIComponent(playlistId);
         this._loadPlaylistAjax(playlistId, this.setPlaylistCheckboxes);
     }
@@ -424,6 +438,7 @@ class PlayLibrarian {
 
     fetchMetaData(artist, title) {
         document.getElementById("triviabox").innerHTML = '';
+        title = encodeURIComponent(title);
 
         if (artist && title) {
             $.ajax({
@@ -431,7 +446,6 @@ class PlayLibrarian {
                 method: "get",
                 dataType: "json",
                 contentType: "application/json; charset=utf-8",
-                data: "{}",
                 success: function (data) {                
                     if (data) {
 
@@ -507,7 +521,7 @@ window.addEventListener('load', (event) => {
     pl = new PlayLibrarian();
     manager = new PlayListManager();
 
-    if (document.getElementById("ishidden").value === "False") {
+    if (document.getElementById("ishidden") && document.getElementById("ishidden").value === "False") {
         manager.fetchTunerData();     //includes nukelist
         manager.loadPlaylistListings();
     }
@@ -535,6 +549,9 @@ window.addEventListener('load', (event) => {
     // Play all selected songs without playlist
     if (document.querySelector("#playSelected")) {
         document.getElementById("playSelected").addEventListener("click", function (event) {
+
+            document.getElementById("clearPlaylist").style.animation = 'none';
+
             if (event.target.type === "submit") {
                 var list = {};
                 list.List = [];
@@ -586,7 +603,6 @@ window.addEventListener('load', (event) => {
 
     if (document.querySelector("#sortChrono")) {
         document.getElementById("sortChrono").addEventListener("click", function (event) {
-
             pl.makePlaylist();
             pl.getNextSong(true);
         });
@@ -677,10 +693,10 @@ window.addEventListener('load', (event) => {
                 manager.buildPlaylist();
                 $('#editPlaylistContainer').show();
                 $('#allSongsContainer').show();
-                manager.loadPlaylistForDisplay(playlistId);
+                manager.loadPlaylistForEdit(playlistId);
                 pl.toggleEditorVisibility();
-
-            } else {
+            } else {    
+                document.getElementById("clearPlaylist").style.animation = 'none';
                 manager.loadPlaylist(playlistId);
             }
         });
@@ -688,6 +704,7 @@ window.addEventListener('load', (event) => {
 
     if (document.querySelector("#clearPlaylist")) {
         document.getElementById("clearPlaylist").addEventListener("click", function (event) {
+            event.target.style.animation = 'none';
             pl.resetPlaylist(true);
         });
     }
@@ -705,5 +722,9 @@ window.addEventListener('load', (event) => {
             }
         });
     }
-    
+
+    // load up the song list first time
+    if (document.getElementById("playerAuto").value === "True") {
+        manager.loadSpecial()
+    }
 });

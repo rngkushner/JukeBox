@@ -7,6 +7,9 @@ using System.Text;
 
 namespace MediaLibrary.Utilities
 {
+    /// <summary>
+    /// This class supports the code behind of the CSHTML pages
+    /// </summary>
     public class HTMLHelper
     {
         public static string GenerateInPagePlaylist(TunesRequest request)
@@ -51,12 +54,19 @@ namespace MediaLibrary.Utilities
 
         public static Dictionary<string, ExtendedFile> Find(string songKey, Dictionary<string, ExtendedFile> media)
         {
-            if (media.ContainsKey(songKey))
+            var retnVal = new Dictionary<string, ExtendedFile>();
+
+            foreach (var key in media.Keys)
             {
-                media.Add(songKey, media[songKey]);
+                if (key.ToLower().Contains(songKey.ToLower()))
+                {
+                    retnVal.Add(key, media[key]);
+                }
             }
 
-            return media;
+            media.Clear();
+
+            return retnVal;
         }
 
         public static SearchResult GetAIContent(string artist, string title)

@@ -4,9 +4,11 @@ using System.Web;
 
 namespace MP3Manager.JSONClient
 {
+    /// <summary>
+    /// This class is used to call the Brave Search API and retrieve JSON results.
+    /// </summary>
     public class JSONClient
     {
-
         private readonly HttpClient client = null;
         private readonly string CLIENT_KEY = "";
         private readonly string CLIENT_ENDPOINT = "https://api.search.brave.com/res/v1/web/search";
@@ -70,7 +72,7 @@ namespace MP3Manager.JSONClient
             request.Headers.Add("Accept", "application/json");
 
             var response = client.SendAsync(request).Result;
-            retn = await response.Content.ReadAsStringAsync(); //.ConfigureAwait(false);
+            retn = await response.Content.ReadAsStringAsync(); 
 
             return retn;
         }

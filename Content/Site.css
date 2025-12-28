@@ -112,13 +112,18 @@
 }
 
 .playlistRow DIV {
-    margin: 5px;
-    padding: 2px;
     display: inline-block;
     cursor: pointer;
+    margin: 5px;
+    padding: 2px;
+    border: 1pt solid #333333;
+    border-radius: 8px;
+    box-shadow: 2px 1px 1px black;
+    background-color: #ffffff;
+    opacity: .7;
 }
 
-.deletePlaylist {
+.playlistLink {
     color: #6060FF;
 }
 
@@ -137,7 +142,7 @@
 }
 
 .NukeListRow {
-    height: 18px;
+    height: 24px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -155,6 +160,17 @@
     text-overflow: ellipsis;
 }
 
+.spotifyWindow {
+    display: none;
+    opacity: .8;
+    border-radius: 5px;
+    background-color:#ffffff;
+}
+
+#spotifyArtist {
+    margin-left: 5px;
+    display: inline;
+}
 
 .PlaylistItem IMG{
     margin-left: 10px;
@@ -163,15 +179,4 @@
 #triviabox {
     max-height: 15vw;
     overflow-y: auto;
-    margin: 4px;
-    padding: 4px;
-    border-radius: 10px;
-    background-color: #090909;
-}
-
-.displayArea {
-    margin: 4px 4px 8px 4px;
-    padding: 4px;
-    border-radius: 10px;
-    background-color: #090909;
 }

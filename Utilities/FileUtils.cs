@@ -13,13 +13,18 @@ using File = MediaLibrary.BusinessObjects.File;
 
 namespace MediaLibrary.Utilities
 {
-
+    /// <summary>
+    /// This enum defines the types of files that can be stored/loaded
+    /// </summary>
     public enum FileType
     {
         PlayList = 1,
         Library
     }
-       
+
+    /// <summary>
+    /// This class contains utility functions for file handling
+    /// </summary>
     public static class FileUtils
     {
         private const string MP3FilePattern = @"^[0-9]{2}\s{1}.+mp3";
@@ -27,7 +32,7 @@ namespace MediaLibrary.Utilities
         private const string FILES_PATH = "~/LibraryFiles/";
 
 #if DEBUG
-         private const string MEDIA_PATH = @"C:\Users\rngku\Music\";
+         private const string MEDIA_PATH = @"C:\<your local music path>";
 #else
         private const string MEDIA_PATH = "~/Music/";
 #endif  
@@ -97,7 +102,7 @@ namespace MediaLibrary.Utilities
             return bytes;
         }
 
-        public static string GetSongFileAsBase64String(string key, Dictionary<string, File> musicList)
+        public static string GetSongFileAsBase64string(string key, Dictionary<string, File> musicList)
         {
             Stream stream = System.IO.File.OpenRead(MediaPath(musicList[key].Paths[0]));
 
@@ -163,7 +168,7 @@ namespace MediaLibrary.Utilities
 
         public static Dictionary<string, ExtendedFile> LoadLibrary(string libraryName)
         {
-            if(!String.IsNullOrEmpty(libraryName) && libraryName == "Default Library")
+            if(!string.IsNullOrEmpty(libraryName) && libraryName == "Default Library")
             {
                 libraryName = "default_";
             }

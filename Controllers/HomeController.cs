@@ -31,13 +31,19 @@ namespace MediaPlayerWebApp.Controllers
 
         [AllowAnonymous]
         [AcceptVerbs("POST")]
-        public ActionResult Login(string secret)
+        public ActionResult Login(string returnUrl, string secret)
         {
+            // returnUrl = /home/Index?value=Paperlate
+
             if (secret == "8675309")
             {
-                //System.Web.Security.FormsAuthentication.SetAuthCookie("rocker", false);
                 FormsAuthentication.SetAuthCookie("rocker", true);
-                Response.Redirect(FormsAuthentication.DefaultUrl);
+                if (Url.IsLocalUrl(returnUrl))
+                {
+                    return Redirect(returnUrl);
+                }
+
+                return Redirect(FormsAuthentication.DefaultUrl);
             }
 
             return View();
