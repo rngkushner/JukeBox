@@ -35,7 +35,7 @@ namespace MediaPlayerWebApp.Controllers
         {
             // returnUrl = /home/Index?value=Paperlate
 
-            if (secret == "8675309")
+            if (secret == "<your secret here>")
             {
                 FormsAuthentication.SetAuthCookie("rocker", true);
                 if (Url.IsLocalUrl(returnUrl))

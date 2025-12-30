@@ -180,3 +180,24 @@
     max-height: 15vw;
     overflow-y: auto;
 }
+
+@keyframes glowing {
+    0% {
+        background-color: #198754;
+        box-shadow: 0 0 5px #2ba805;
+    }
+
+    50% {
+        background-color: #19FF54;
+        box-shadow: 0 0 20px #49e819;
+    }
+
+    100% {
+        background-color: #198754;
+        box-shadow: 0 0 5px #2ba805;
+    }
+}
+
+#clearPlaylist {
+    animation: glowing 1500ms infinite;
+}
